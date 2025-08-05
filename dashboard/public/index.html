@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Bot Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-robot"></i> Discord Bot Dashboard</h1>
+                <nav class="nav">
+                    <button class="nav-btn active" data-tab="overview">Overview</button>
+                    <button class="nav-btn" data-tab="economy">Economy</button>
+                    <button class="nav-btn" data-tab="guilds">Guilds</button>
+                    <button class="nav-btn admin-only" data-tab="admin">Admin Panel</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Users</h3>
+                            <p id="totalUsers">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Guilds</h3>
+                            <p id="totalGuilds">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-hashtag"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Channels</h3>
+                            <p id="totalChannels">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Uptime</h3>
+                            <p id="uptime">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-memory"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Memory Usage</h3>
+                            <p id="memoryUsage">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Node Version</h3>
+                            <p id="nodeVersion">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Economy Tab -->
+            <div class="tab-content" id="economy">
+                <div class="economy-stats">
+                    <div class="stat-card">
+                        <h3>Total Money in Economy</h3>
+                        <p id="totalMoney">Loading...</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Balance</h3>
+                        <p id="averageBalance">Loading...</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Users</h3>
+                        <p id="activeUsers">Loading...</p>
+                    </div>
+                </div>
+                <div class="leaderboard">
+                    <h3>Top 10 Richest Users</h3>
+                    <div class="leaderboard-list" id="leaderboard">
+                        <div class="loading">Loading leaderboard...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guilds Tab -->
+            <div class="tab-content" id="guilds">
+                <div class="guilds-grid" id="guildsList">
+                    <div class="loading">Loading guilds...</div>
+                </div>
+            </div>
+
+            <!-- Admin Tab -->
+            <div class="tab-content" id="admin">
+                <div class="admin-panel">
+                    <div class="admin-section">
+                        <h3>Economy Management</h3>
+                        <div class="admin-form">
+                            <div class="form-group">
+                                <label for="userId">User ID:</label>
+                                <input type="text" id="userId" placeholder="Enter Discord User ID">
+                            </div>
+                            <div class="form-group">
+                                <label for="amount">Amount:</label>
+                                <input type="number" id="amount" placeholder="Enter amount">
+                            </div>
+                            <div class="form-group">
+                                <label for="action">Action:</label>
+                                <select id="action">
+                                    <option value="add-money">Add Money</option>
+                                    <option value="remove-money">Remove Money</option>
+                                    <option value="reset-user">Reset User</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="performAdminAction()">
+                                <i class="fas fa-cog"></i> Execute Action
+                            </button>
+                        </div>
+                    </div>
+                    <div class="admin-section">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="btn btn-secondary" onclick="reloadCommands()">
+                                <i class="fas fa-sync"></i> Reload Commands
+                            </button>
+                            <button class="btn btn-danger" onclick="clearDatabase()">
+                                <i class="fas fa-trash"></i> Clear Database
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
