@@ -1,0 +1,25 @@
+{
+  "name": "discord-bot",
+  "version": "1.0.0",
+  "description": "A comprehensive Discord bot with moderation, economy, music features, casino games, and a complete admin system for the owner.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["discord", "bot", "moderation", "economy", "music", "casino", "dashboard"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "discord.js": "^14.21.0",
+    "dotenv": "^17.2.1",
+    "nodemon": "^3.1.10",
+    "@discordjs/voice": "^0.18.0",
+    "@discordjs/opus": "^0.10.0",
+    "play-dl": "^1.9.7",
+    "libsodium-wrappers": "^0.7.15",
+    "quick.db": "^9.1.7",
+    "express": "^5.1.0"
+  }
+}
